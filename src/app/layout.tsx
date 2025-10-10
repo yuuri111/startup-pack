@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -25,9 +26,27 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50 min-h-screen`}
       >
-        {children}
+        <div className="max-w-5xl mx-auto p-6">
+          <header className="flex items-center justify-between py-4">
+            <Link href="/" className="font-semibold">
+              SaaS Template
+            </Link>
+            <nav className="space-x-4 text-sm">
+              <Link href="/dashboard" className="hover:underline">
+                Dashboard
+              </Link>
+              <Link href="/billing" className="hover:underline">
+                Billing
+              </Link>
+              <Link href="/signin" className="hover:underline">
+                Sign in
+              </Link>
+            </nav>
+          </header>
+          <main>{children}</main>
+        </div>
       </body>
     </html>
   );
