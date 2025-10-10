@@ -1,9 +1,5 @@
 # SaaS Template (Next.js + REST + Prisma + Auth.js + Stripe)
 
-![ci](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)
-![codeql](https://github.com/OWNER/REPO/actions/workflows/codeql.yml/badge.svg)
-![release](https://github.com/OWNER/REPO/actions/workflows/release.yml/badge.svg)
-
 ## Setup
 
 ```bash
