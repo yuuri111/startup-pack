@@ -43,7 +43,10 @@
     "husky": "^9",
     "tailwindcss": "^4",
     "ts-node": "^10.9.2",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "1.6.0",
+    "@vitest/coverage-v8": "1.6.0",
+    "jsdom": "24.1.0"
   },
   "volta": {
     "node": "20.19.0",
