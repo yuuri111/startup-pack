@@ -27,14 +27,25 @@ jobs:
         with:
           node-version: 20
           cache: "npm"
-      - run: npm ci
-      - run: cp .env.example .env
-      - run: npx prisma migrate dev --name ci --skip-generate --create-only
+      - name: Install deps
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint .
+      - name: Start Postgres and migrate
+        run: |
+          npx prisma migrate dev --name ci --skip-generate --create-only
+          npx prisma generate
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/saas?schema=public
-      - run: npx prisma generate
+      - name: Test (coverage)
+        run: npm run test:coverage
+      - name: Build
+        run: npm run build
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/saas?schema=public
-      - run: npm run build
+      - name: Build (repeatable)
+        run: npm run build
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/saas?schema=public

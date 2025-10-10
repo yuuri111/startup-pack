@@ -1,5 +1,9 @@
 # SaaS Template (Next.js + REST + Prisma + Auth.js + Stripe)
 
+![ci](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)
+![codeql](https://github.com/OWNER/REPO/actions/workflows/codeql.yml/badge.svg)
+![release](https://github.com/OWNER/REPO/actions/workflows/release.yml/badge.svg)
+
 ## Setup
 
 ```bash
@@ -32,4 +36,7 @@ npm run dev
 ## Notes
 
 - App Router, Tailwind, ESLint enabled
-- Prisma Client generated to `src/generated/prisma`
+- Tests: Vitest + RTL + jsdom (coverage via v8)
+- Conventional Commits + semantic-release + CHANGELOG
+- Security: CodeQL, Dependabot
+- Prisma Client generated to `node_modules/@prisma/client`
